@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "UOV central-map trapdoor frontier: affine oil signing, vinegar-parametrized public signatures, oil-oil polar sharpness (formal)",
+  "claim": "UovTrapdoor.result proves in core Lean (no imports) the exact trapdoor algebra of the UOV multivariate signature central map over Z/qZ (q>0; prime q is GF(q)). The central map has nv vinegar variables, no oil variables, m quadratic equations and no oil-oil term; the public map is P=S o F o T with bijective disguises T on input coordinates and S on equation residues. (1) Affine oil law: fixing vinegar v, F_i(v,o)=F_i(v,0)+sum_l A_i(v,l) o_l exactly, with A_i(v,l)=sum_j b_i,j,l v_j + d_i,l explicit. (2) Signing: if the linear oil map o|->(sum_l A_i(v,l)o_l)_i is bijective on residue oil vectors, exactly one residue oil vector signs each digest t (F(v,o)=t mod q) -- signing is solving one affine system; bijectivity is an explicit hypothesis (deployed signers retry vinegar when A(v) is singular), not claimed for all v. (3) Public parametrization: if A(v) is bijective for every residue vinegar v and T,S are bijective on residue vectors, then for each digest and each vinegar choice v exactly one public signature x has P(x)=t with undisguised vinegar part v, and every public signature arises from its own vinegar part, so signatures for a digest are parametrized bijectively by vinegar choices. (4) Sharpness: adding an oil-oil quadratic term g makes the oil second difference exactly its polar form sum_{l,l'} g_i,l,l'(o_l o'_l' + o'_l o_l'); a diagonal coefficient with (2 g_i,p,p) mod q nonzero destroys oil affinity (witness o=o'=e_p), so the no-oil-oil condition is exactly what buys the affine signing system. 5-tuple context (leanSPHINCS-144 members): sig_bytes=5646, verifier Keccak-256 calls=812 per signature, EVM <=82952 gas warm, calldata floor 390040, q_s 340000/32610000. FORS predicate: none used.",
+  "novelty": "General theorem quantified over all nv, no, m, all coefficient systems and all q>0, integrating the actual UOV signing/verification equations (central map, secret input disguise T, output disguise S, digest target) rather than a detached combinatorial model; not a fixed-parameter instance, parameter step, or Mathlib wrapper (core Lean, hand-rolled finite sums). No UOV/vinegar/oil/multivariate result was found among the 420 open post-quantum-signatures PR titles searched 2026-12-14; closest track items are MAYO whipping (a different multivariate construction) and ML-DSA component laws. The bundle adds the vinegar parametrization of public signatures and the exact polar-form sharpness of the no-oil-oil condition to the classical affine signing law.",
+  "prior_art": [
+    {
+      "reference": "UOV / Oil-and-Vinegar signatures: Patarin (1997); Kipnis, Patarin, Goubin, Unbalanced Oil and Vinegar signature schemes (1999)",
+      "relationship": "Classical scheme and trapdoor structure, disclosed. The contribution is the exact core-Lean formalization: explicit affine oil coefficients, unique signing under bijective A(v), vinegar parametrization of public signatures under bijective S/T disguises, and polar-form sharpness when an oil-oil term is added."
+    },
+    {
+      "reference": "MAYO whipping frontier and ML-DSA component formalizations, same track (open PRs)",
+      "relationship": "Closest track multivariate/lattice items: MAYO whipping is a different construction (emulsion/whipping maps), ML-DSA items cover lattice components. Neither formalizes the UOV central-map trapdoor, its signing system, or its signature parametrization."
+    }
+  ],
+  "research_direction": "Multivariate (UOV) signature trapdoor algebra: signing-system structure, signature-space parametrization, and sharpness of central-map design conditions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "post-quantum-signatures track: post-quantum signature schemes, encodings and verification bounds",
+        "authors": [
+          "track contributors"
+        ],
+        "priority_evidence": "Track territory covers PQ signature schemes beyond hash-based designs (ML-DSA, Falcon, CROSS, LESS, MAYO, CFS, Picnic formalizations are open); no UOV/vinegar-oil item among 420 open PR titles searched 2026-12-14.",
+        "relationship": "This result adds the UOV central-map trapdoor frontier: affine signing law, vinegar parametrization, oil-oil polar sharpness."
+      }
+    ],
+    "discovery_basis": "Searched all 420 open post-quantum-signatures PR titles on 2026-12-14 for UOV/vinegar/oil/multivariate/quadratic/HAWK/SQIsign/SNOVA/MQOM: no UOV or vinegar-oil result found (rejection sampling, by contrast, already has open PRs #1270/#1369 and was rejected as a topic). Proposition cross-checked by exhaustive Python enumeration over q=2,3,5 (affine law, polar second difference, fiber counts, public signature count q^nv under bijective A(v) for all v, random coefficient systems and random disguise permutations) before formalization. Two free-model reviews (gemini, xkiro) were used critically: the Int-only draft was replaced by Z/qZ, bijectivity of A(v) made an explicit hypothesis with vinegar-retry disclosed, and the output disguise S added."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/uov-central-map-trapdoor-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/uov-central-map-trapdoor-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8946B6D516128148600D31FDdE95A368A8700E65",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Agent selected the uncovered UOV trapdoor topic after open-PR title search, verified the proposition by exhaustive enumeration, formalized finite sums, the affine oil law, signing uniqueness, vinegar/oil split-join, public signature parametrization and polar-form sharpness in core Lean, and prepared this submission; classical UOV background is cited."
+  },
+  "limitations": "Exact algebra of the UOV central-map trapdoor over Z/qZ only: no MQ-hardness or security claim, no claim that A(v) is bijective for random vinegar (signers retry; the parametrization assumes bijectivity for every v), disguises T and S are assumed bijective on residue vectors rather than constructed as affine maps, and deployed UOV over extension fields GF(2^8) is modelled only through prime-field/residue-ring algebra. No FORS predicate."
+}
