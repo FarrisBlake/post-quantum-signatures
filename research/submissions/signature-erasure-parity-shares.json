@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact erasure-share frontier for leanSPHINCS-144: 18 shares of 333 bytes, any 17 recover",
+  "claim": "ErasureParity.result proves in core Lean the exact single-parity erasure-share construction and size frontier for hash-based signature storage/data availability. Construction for every k and chunk width: split the signature into k chunks and add one parity share, the pointwise XOR of all chunks; a missing chunk at an arbitrary position equals the XOR of the parity share with all other chunks (proved via XOR algebra lemmas and a fold-splitting lemma), so any k of the k+1 shares recover the signature. Exact frontier for the deployed leanSPHINCS-144 signature (5646 bytes) at recovery threshold k=17: share size 333 bytes is necessary and sufficient by counting (17*332=5644<5646<=5661=17*333), the 18 shares total 5994 bytes (exactly 348 bytes, about 6.2%, overhead) tolerating loss of any one share, and 16 shares of 333 bytes cannot determine the signature (16*333=5328<5646), so 17 is the exact recovery threshold at this share size. At k=7: share size exactly 807 bytes (7*806=5642<5646<=5649=7*807), 8 shares total 6456 bytes. 5-tuple context: sig_bytes=5646, verifier Keccak-256 calls=812, EVM <=82952 gas warm, calldata floor 390040, q_s 340000/32610000. FORS predicate: none used.",
+  "novelty": "No credited or open erasure-share result was found in the credited list or PR search; credited threshold/committee records concern k-of-n signing and Merkle deduplication, not storage erasure coding of the signature itself. The contribution is the exact share-size frontier at deployed signature size with a kernel-checked arbitrary-position parity recovery proof, not a parameter sweep.",
+  "prior_art": [
+    {
+      "reference": "Credited k-of-n threshold and committee Merkle deduplication records on this ledger",
+      "relationship": "Related threshold theme but different object: signing committees and multiproof size. This result is erasure coding of signature bytes for storage/availability with exact share-size floor."
+    },
+    {
+      "reference": "Classical single-parity (XOR) erasure coding and counting bound k*s>=B",
+      "relationship": "Classical background, disclosed. The contribution is the exact formal recovery proof and deployed-size frontier arithmetic."
+    }
+  ],
+  "research_direction": "Signature encoding size bounds: erasure-share storage and data-availability overhead for hash-based signatures.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/lean-sphincs",
+        "title": "leanSPHINCS upstream deployed parameters (5646-byte signatures)",
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Deployed signature size 5646 bytes read 2026-12-13.",
+        "relationship": "Source of signature size; erasure frontier and recovery proof are new here."
+      }
+    ],
+    "discovery_basis": "Searched credited submission list for erasure/share/storage and GitHub PR search on 2026-12-13; no erasure-share record found. Frontier arithmetic cross-checked in Python."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signature-erasure-parity-shares.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/signature-erasure-parity-shares.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8946B6D516128148600D31FDdE95A368A8700E65",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Agent formalized pointwise XOR algebra, arbitrary-position chunk recovery, and the exact share-size frontier arithmetic in core Lean, and prepared this submission; classical parity coding is cited."
+  },
+  "limitations": "Exact encoding-size accounting and XOR parity recovery only; shares are erasure shares with no confidentiality claim, single-parity tolerates exactly one lost share, and no signature security proof is made. FORS predicate: none used."
+}
